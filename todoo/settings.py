@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-213h)2+t3wu2cfz4p4&ci(+x(^tb207aqat5nboum8yrd5n0rw
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['dqm-todoapp.herokuapp.com']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -79,12 +79,8 @@ WSGI_APPLICATION = 'todoo.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'd1lfi55vsv04kg',
-        'USER': 'twchzxzjxapymx',
-        'PASSWORD': '1928bbb5043a7cb6f3538ed1993b49da70b67a75eaf41304ad3aa22ba61522a0',
-        'HOST': 'ec2-34-192-83-52.compute-1.amazonaws.com',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -127,9 +123,10 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    BASE_DIR / 'todoo/static'
+    BASE_DIR / 'todo/static'
 ]
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+# STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT: os.path.join(BASE_DIR, 'media')
